@@ -63,7 +63,7 @@ def nth_permutation(xs, n):
         for i in range(len(xs)):
             if i != index:
                 new_xs.append(xs[i])
-        xs = new_xs  # Update xs to be the new list containing the remaining elements
+        xs = new_xs  # Update xs to be the new list containing the remaining elements.
 
         # Update n for the next step by taking the remainder of n divvided by the factorial.
         n %= fact
