@@ -1,7 +1,7 @@
 (** CW2, QUESTION 1 **)
 
-type pos = int * int;;
-type move = NE | NW | SE | SW;;
+type pos = int * int
+type move = NE | NW | SE | SW
 
 (* a (4 marks) *)
 
@@ -64,7 +64,7 @@ let rec isValidSeq (pos: pos) (xs: pos list) (ms: move list) : bool =
 isValidSeq (3, 4) [(4, 5); (6, 5)] [NE; SE];;
 
 (* b (6 marks) *)
-type pos = int * int;;
+type pos = int * int
 type move = NE | NW | SE | SW
 
 let next (x, y) = function
