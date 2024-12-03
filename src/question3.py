@@ -20,7 +20,7 @@ class RoseTree:
                 raise IndexError("Index Out Of Bounds")
             # Move towards the next childNode
             current = current[1][index]
-            # Return the root value of the final node
+            # Return the root value of the final node.
         return current[0]
 
 
