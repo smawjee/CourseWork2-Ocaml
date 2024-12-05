@@ -8,13 +8,13 @@ type bexp =
 | Var of string (* Represents a variable with a name *)
 | Neg of bexp (* Represents the negation of a boolean expression *)
 | And of bexp * bexp (* Represents the conjunction (AND) of two boolean expressions *)
-| Or of bexp * bexp  (* Represents the disjunction (OR) of two boolean expressions *)
+| Or of bexp * bexp;;  (* Represents the disjunction (OR) of two boolean expressions *)
 
 (* b (3 marks) *)
 
-type env = (string * bool) list
+type env = (string * bool) list;;
 
-exception UndefinedVariable
+exception UndefinedVariable;;
 
 
 
@@ -33,7 +33,7 @@ let rec eval (exp : bexp)  (env : env) : bool =
   lookup x env
   | Neg e -> not (eval e env) (*Negate the evaluation of the sub expression e*)
   | And (e1, e2) -> (eval e1 env) && (eval e2 env) (*Evaluate the conjunction of e1 and e2 *)
-  | Or (e1, e2) -> (eval e1 env) || (eval e2 env) (*Evaluate the disjunction of e1 and e2 *)
+  | Or (e1, e2) -> (eval e1 env) || (eval e2 env);; (*Evaluate the disjunction of e1 and e2 *)
 
 (*Test Condition *)
   eval (And (Var "x", Or (Var "y", Neg (Var "x")))) [("x", true); ("y", false)];;
@@ -47,14 +47,14 @@ let rec eval (exp : bexp)  (env : env) : bool =
   let rec contains x ys = 
     match ys with
     | [] -> false (*Return false if the list is empty*)
-    | y :: zs -> if x = y then true else contains x zs (*If the element x is found return true else continue searching*)
+    | y :: zs -> if x = y then true else contains x zs;; (*If the element x is found return true else continue searching*)
   
 
 let rec rem_duplicates xs = 
   match xs with 
   | [] -> [] (*If the input list is empty return empty*)
   | x :: ys -> if  contains x ys then rem_duplicates ys
-  else x :: rem_duplicates ys (*Remove duplicates by checking each element*)
+  else x :: rem_duplicates ys;; (*Remove duplicates by checking each element*)
 
   let rec varsOf exp  = 
   match exp with
@@ -68,11 +68,12 @@ let rec rem_duplicates xs =
   | Or (e1, e2) ->
     let v1 = varsOf e1 in
     let v2 = varsOf e2 in
-    rem_duplicates (v1 @ v2) (* Combine and remove duplicates from the variables in both sub-expressions *)
+    rem_duplicates (v1 @ v2);; (* Combine and remove duplicates from the variables in both sub-expressions *)
 
 
     (*Test Condition*)
     varsOf (And (Var "x", Or (Var "y", Neg (Var "x"))));;
+    varsOf (And (Var "x",Neg( Or (Var "y",  Var "x"))));;
 (* d (4 marks) *)
 
 
@@ -91,8 +92,10 @@ let rec allEnvs(vars: string list) : env list =
     in
     let true_envs = prepend true rest in (*Prepend true to each environment*)
     let false_envs = prepend false rest in (*Prepend false to each environment*)
-    true_envs @ false_envs (*Combine the environments with true and false*)
+    true_envs @ false_envs;; (*Combine the environments with true and false*)
 
+    (*Test Cases*)
+    allEnvs ["x"; "y"];;
 
 (* e (2 marks) *)
 
@@ -102,9 +105,9 @@ let isAlwaysTrue exp =
   let envs = allEnvs vars in
   let rec check envs = 
     match envs with
-    | [] -> true (*If all environm,ents have been checked return true*)
+    | [] -> true (*If all environments have been checked return true*)
     | env :: xs -> if eval exp env then check xs else  false (*Evaluate the expression in each environment*)
-  in check envs
+  in check envs;;
 
   (*Test Cases*)
 
@@ -116,13 +119,13 @@ let isAlwaysTrue exp =
 
 (* simplify : bexp -> env -> bexp *)
 
-exception UndefinedVariable
+exception UndefinedVariable;;
 
 (* Lookup function to find a variable in the environment *)
 let rec lookup x env = 
   match env with
   | [] -> raise UndefinedVariable (*If the variable isnt found raise an exception*)
-  | (y, v) :: xs -> if x = y then v else lookup x xs (*If the value is found return it, otherwise continue searching the list*)
+  | (y, v) :: xs -> if x = y then v else lookup x xs;; (*If the value is found return it, otherwise continue searching the list*)
 
 
 (* Simplify function with type bexp -> env -> bexp *)
@@ -151,11 +154,14 @@ let rec simplify (exp : bexp) (env : env) : bexp =
       | (True, _) | (_, True) -> True (* OR with True results in True *)
       | (False, e') -> e' (* OR with False results in the other sub-expression *)
       | (e', False) -> e' (* OR with False results in the other sub-expression *)
-      | (e1', e2') -> Or (e1', e2')) (*Simplify the sub expressions and combine them using OR *)
+      | (e1', e2') -> Or (e1', e2'));; (*Simplify the sub expressions and combine them using OR *)
 
 
 
 
+    (*Test Case *)
+    simplify (And (Var "x", Or (Var "y", Neg (Var "x")))) [("x", true); ("y", false); ("z", true)];;
+    simplify (And (Var "x", Or (Var "y", Neg (Var "x")))) [("x", true); ("y", false)];;
 
 
 
