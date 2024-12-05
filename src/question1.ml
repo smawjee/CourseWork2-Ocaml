@@ -1,7 +1,7 @@
 (** CW2, QUESTION 1 **)
 
-type pos = int * int
-type move = NE | NW | SE | SW
+type pos = int * int;;
+type move = NE | NW | SE | SW;;
 
 (* a (4 marks) *)
 
@@ -12,18 +12,18 @@ let next (x, y) = function
   | NE -> (x + 1, y + 1) (* If the move is NE (North-East), increment both x and y by 1 *)
   | NW -> (x - 1, y + 1)  (* If the move is NW (North-West), decrement x by 1 and increment y by 1 *)
   | SE -> (x + 1, y - 1)  (* If the move is SE (South-East), increment  x by 1 and decrement y by 1 *)
-  | SW -> (x - 1, y - 1)  (* If the move is SW (South-West), decrement both x and y by 1 *)
+  | SW -> (x - 1, y - 1) ;; (* If the move is SW (South-West), decrement both x and y by 1 *)
 
 (* Check if a position exists in a list *)
   let rec exists (x, y) = function
 | [] -> false (* the list being empty indicates the position doesnt exist in the list*)
-| (a, b) :: xs -> (x = a && y = b) || exists (x, y) xs
+| (a, b) :: xs -> (x = a && y = b) || exists (x, y) xs;;
 
 
 (* Check if a position is occupied by an opponent *)
 let is_opp (x, y) ys =
   (* Call the 'exists' function to check if the position (x, y) is in the list 'ys' *)
-  exists (x, y) ys
+  exists (x, y) ys;;
 
 (* Filter function to remove elements based on a predicate *)
 let rec filter f = function
@@ -31,11 +31,11 @@ let rec filter f = function
   | x :: xs ->  (* Split the list into head 'x' and tail 'xs' *)
       if x = f  (* Check if 'x' satisfies the predicate 'f' *)
       then filter f xs  (* Skip 'x' and filter the rest of 'xs' *)
-      else x :: filter f xs  (* Include 'x' and filter the rest of 'xs' *)
+      else x :: filter f xs;;  (* Include 'x' and filter the rest of 'xs' *)
 
 (*Check if a position is within bounds*)
 let in_bounds (x,y) = 
-  x >= 1 && x <=8 && y >=1 && y <= 8
+  x >= 1 && x <=8 && y >=1 && y <= 8;;
 
 
 (* isValidSeq : pos -> pos list -> move list -> bool *)
@@ -56,32 +56,32 @@ let rec isValidSeq (pos: pos) (xs: pos list) (ms: move list) : bool =
           let xs' = filter n xs in 
           isValidSeq l xs' ms' (*Recursively validate the remaining moves*)
         else 
-          false
+          false;;
 
   
 
 
 
 (* b (6 marks) *)
-type pos = int * int
-type move = NE | NW | SE | SW
+(* type pos = int * int;;
+type move = NE | NW | SE | SW;;
 
 let next (x, y) = function
   | NE -> (x + 1, y + 1) (* If the move is NE (North-East), increment both x and y by 1 *)
   | NW -> (x - 1, y + 1)  (* If the move is NW (North-West), decrement x by 1 and increment y by 1 *)
   | SE -> (x + 1, y - 1)  (* If the move is SE (South-East), increment  x by 1 and decrement y by 1 *)
-  | SW -> (x - 1, y - 1)  (* If the move is SW (South-West), decrement both x and y by 1 *)
+  | SW -> (x - 1, y - 1)  (* If the move is SW (South-West), decrement both x and y by 1 *);;
 
 (* Check if a position exists in a list *)
   let rec exists (x, y) = function
 | [] -> false (* the list being empty indicates the position doesnt exist in the list*)
-| (a, b) :: xs -> (x = a && y = b) || exists (x, y) xs
+| (a, b) :: xs -> (x = a && y = b) || exists (x, y) xs;;
 
 
 (* Check if a position is occupied by an opponent *)
 let is_opp (x, y) ys =
   (* Call the 'exists' function to check if the position (x, y) is in the list 'ys' *)
-  exists (x, y) ys
+  exists (x, y) ys;; *)
 
   (* filter : ('a -> bool) -> 'a list -> 'a list *)
 
@@ -93,7 +93,7 @@ let rec filter f ys =
   | x :: xs ->  (* Split the list into head 'x' and tail 'xs' *)
       if f x  (* Check if 'x' satisfies 'f' *)
       then x :: filter f xs  (* Include 'x' and filter the rest of 'xs' *)
-      else filter f xs  (* Skip 'x' and filter the rest of 'xs' *)
+      else filter f xs;;  (* Skip 'x' and filter the rest of 'xs' *)
 
     
 (*The map function is responsible for taking a function f and a list 
@@ -101,7 +101,7 @@ and returns a new list with f applied to each element of the original list*)
 let rec map f = function
   | [] -> [] (*Return empty if the list is empty*)
   | x :: xs -> (*Split the list into x for head and xs for tail*)
-    (f x) :: (map f xs) (*Apply f to x and add the result to the mapped xs *)
+    (f x) :: (map f xs);; (*Apply f to x and add the result to the mapped xs *)
 
   
 (*The flatten function takes a lists of lists and appends it onto a single list*)
@@ -118,7 +118,7 @@ let rec flatten = function
    | (x, y) :: xs ->  (* Split the list into head '(x, y)' and tail 'xs' *)
        if (px = x && py = y)  (* Check if the head position matches 'px, py' *)
        then remove (px, py) xs  (* Skip the matching head and process the rest of 'xs' *)
-       else (x, y) :: remove (px, py) xs  (* Include the head and remove from the rest of 'xs' *)
+       else (x, y) :: remove (px, py) xs;;  (* Include the head and remove from the rest of 'xs' *)
  
 
 (* allMoves : pos -> pos list -> move list list *)
@@ -140,7 +140,7 @@ let rec allMoves (p : pos) (ps : pos list) : move list list =
     let ps' = remove n ps in (* Remove the opponent at position 'n' from the list of opponent positions *)
     let next_moves = allMoves l ps' in
     if next_moves = [] then [[m]] else map (fun seq -> m :: seq) next_moves
-  ) valid_moves)
+  ) valid_moves);;
 
 
 
