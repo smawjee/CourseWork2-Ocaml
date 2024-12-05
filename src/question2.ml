@@ -118,8 +118,8 @@ let isAlwaysTrue exp =
 (* f (5 marks) *)
 
 (* simplify : bexp -> env -> bexp *)
-
-exception UndefinedVariable;;
+(* 
+exception UndefinedVariable;; *)
 
 (* Lookup function to find a variable in the environment *)
 let rec lookup x env = 
