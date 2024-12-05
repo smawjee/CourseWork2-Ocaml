@@ -80,9 +80,16 @@ if __name__ == '__main__':
     print(example[[0]])
     print(example[[1]])
     print(example[[1,2]])
-    
+
+    # Further test cases
+    print(example[[1, 3]])
+    print(example[[2]])
+    print(example[[2, 0]])
 
     print("\nPart b:")
     print([ x for x in example ])
 
     # Provide further testing output and examples below.
+    # print(example[[1, 3]])
+    # print(example[[2]])
+    # print(example[[2, 0]])
