@@ -61,7 +61,6 @@ let rec isValidSeq (pos: pos) (xs: pos list) (ms: move list) : bool =
   
 
 
-isValidSeq (3, 4) [(4, 5); (6, 5)] [NE; SE];;
 
 (* b (6 marks) *)
 type pos = int * int
@@ -145,7 +144,4 @@ let rec allMoves (p : pos) (ps : pos list) : move list list =
 
 
 
-
-allMoves (3, 4) [(4, 5); (6, 5)];;
-allMoves (3, 4) [(4, 5); (4, 7); (5, 1); (6, 5)]
 
