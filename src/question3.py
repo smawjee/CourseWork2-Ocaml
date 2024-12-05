@@ -79,6 +79,7 @@ if __name__ == '__main__':
     print(example[[]])
     print(example[[0]])
     print(example[[1]])
+    print(example[[1,0]])
     print(example[[1,2]])
 
     # Further test cases
